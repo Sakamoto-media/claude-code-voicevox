@@ -20,6 +20,41 @@ Claude Codeの応答を自動的にVOICEVOXで音声読み上げする機能で�
 
 ## セットアップ手順
 
+### インストール方法の選択
+
+このシステムには2つのインストール方法があります：
+
+#### A. グローバルインストール（推奨）
+
+**どのClaude Codeプロジェクトでも音声読み上げが使えるようにする方法**
+
+```bash
+./install_global.sh
+```
+
+このスクリプトは以下を自動的に行います：
+- `~/claude-voice-output` にファイルをインストール
+- `~/.claude/settings.json` にグローバル設定を追加
+- 依存関係（Python、requests、VOICEVOX）を確認
+- 既存設定のバックアップを作成
+
+インストール後：
+- Claude Codeを再起動
+- どのプロジェクトでも音声読み上げが有効になります
+
+アンインストール：
+```bash
+rm -rf ~/claude-voice-output
+# ~/.claude/settings.json から Stopフック設定を削除
+```
+
+#### B. ローカルインストール（このプロジェクトのみ）
+
+このリポジトリをクローンして、`.claude/settings.local.json` で設定済みの状態で使用します。
+以下の手順でVOICEVOXをインストールするだけで利用可能です。
+
+---
+
 ### 1. VOICEVOXのインストール
 
 1. VOICEVOXをダウンロード・インストール
@@ -116,9 +151,9 @@ cd 音声出力
 
 ### その他のファイル
 
-- `text_to_speech.py` - macOS `say`コマンド用スクリプト（参考用）
-- `stop_hook.py` - 旧版Stopフック（VOICEVOX対応版）
+- `install_global.sh` - **グローバルインストールスクリプト**（全プロジェクトで使用可能にする）
 - `install_voicevox.sh` - VOICEVOXインストール支援スクリプト
+- `IMPLEMENTATION.md` - 実装詳細と躓いた点のドキュメント
 - `VOICEVOX_SETUP.md` - VOICEVOXセットアップガイド
 - `VOICE_OPTIONS.md` - 音声オプションの詳細
 
