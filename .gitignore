@@ -1,0 +1,16 @@
+# ログファイル
+*.log
+hook_debug*.log
+
+# 一時ファイル
+*.tmp
+*.wav
+__pycache__/
+*.pyc
+*.pyo
+
+# macOS
+.DS_Store
+
+# テスト用トランスクリプト
+test_transcript.jsonl
